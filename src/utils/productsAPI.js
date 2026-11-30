@@ -26,4 +26,11 @@ export async function createProduct(payload) {
 }
 
 
+export async function removeProduct(id) {
+    const response = await apiClient.delete("/products/{id}", id);
+    return response.data;
+    
+}
+
+
 

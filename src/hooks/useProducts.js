@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { createProduct, getProducts } from "../utils/productsAPI";
+import { createProduct, getProducts, removeProduct } from "../utils/productsAPI";
 
 
 export function useGetProducts(params = { page: 1, limit: 10 }) {
@@ -50,4 +50,24 @@ export function useAddNewProduct() {
         }
     };
     return { addProduct, loading, error };
+}
+
+export function useDeleteProduct({ id }) {
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+    const deleteProduct = async () => {
+        setLoading(true)
+        setError(null)
+        try {
+            const data = await removeProduct(id);
+            return data;
+        } catch {
+            const message = err.response?.data?.message || "Thêm sản phẩm thất bại";
+            setError(message);
+            throw err;
+        } finally {
+            setLoading(false);
+        }
+    }
+    return { deleteProduct, loading, error };
 }
