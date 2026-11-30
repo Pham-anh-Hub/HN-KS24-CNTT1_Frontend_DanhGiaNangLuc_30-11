@@ -1,14 +1,19 @@
-import { useContext } from "react"
+import { useEffect } from 'react';
 
+export function ToastSuccess({ message, onClose }) {
+    useEffect(() => {
+        if (!message || !onClose) return;
+        const timer = setTimeout(() => {
+            onClose();
+        }, 2000);
+        return () => clearTimeout(timer);
+    }, [message, onClose]);
 
-export function ToastSuccess({ toast }) {
+    if (!message) return null;
 
     return (
-        setTimeout(() => (
-            <div className="toast-success">
-                {toast}
-            </div>
-
-        ), 2000)
-    )
+        <div className="toast-success" data-testid="toast" role="status">
+            {message}
+        </div>
+    );
 }

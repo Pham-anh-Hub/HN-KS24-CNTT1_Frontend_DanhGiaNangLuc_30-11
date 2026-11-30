@@ -1,12 +1,13 @@
-import { Header } from "./Header"
-import { TitleFilter } from "./TitleFilter"
-import { DataTable } from "./DataTable"
+import { Outlet } from 'react-router-dom';
+import { Header } from './Header';
 
 export function MainLayout() {
-    return (
-        <div>
-            <Header />
-            <DataTable />
-        </div>
-    )
+  return (
+    <div className="app-shell">
+      <Header />
+      <main>
+        <Outlet />
+      </main>
+    </div>
+  );
 }

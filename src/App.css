@@ -1,8 +1,15 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   padding: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: #1f2937;
+  background-color: #f8fafc;
   position: relative;
 }
 
@@ -16,16 +23,26 @@ header {
   font-weight: bold;
 }
 
+header h2 {
+  margin: 0;
+  font-size: 20px;
+}
 
 .dataTable {
   padding-inline: 8vw;
+  padding-bottom: 32px;
 }
 
 .dataTable .title-btn {
   align-items: center;
   display: flex;
-  padding: 10px 0;
+  padding: 16px 0;
   justify-content: space-between;
+}
+
+.dataTable .title-btn h1 {
+  margin: 0;
+  font-size: 24px;
 }
 
 .dataTable .title-btn button {
@@ -97,6 +114,9 @@ table td {
   display: flex;
   gap: 5px;
 }
+.filter-block input{
+  width: 72%;
+}
 
 .filter-block input,
 select {
@@ -112,12 +132,23 @@ select {
 }
 
 
-.filter-block input:active,
-select:active {
-  border: 1px solid #c6c7c7;
-
+.filter-block input:focus,
+.filter-block select:focus,
+form .form-item input:focus,
+form .form-item select:focus,
+form .form-item textarea:focus,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: #c6c7c7;
 }
 
+
+.stock-empty {
+  color: #B81C1D;
+  font-weight: 500;
+}
 
 .stock-active {
   display: inline;
@@ -171,44 +202,105 @@ select:active {
   transition: 1.5;
 }
 
-.form-block {
-  display: none;
+.layout,
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(31, 41, 55, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
 }
 
-.layout {
-  background-color: #1f29374c;
+.popup-modal {
+  width: 45vw;
+  max-height: 94vh;
+  overflow-y: auto;
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: rgba(0, 0, 0, 0.2) 0px 12px 28px;
+}
+
+form .product-form {
+  position: static;
   width: 100%;
-  height: 100vh;
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-form,
-.form-confirm {
-  position: absolute;
-  top: 5vh;
-  left: 22vw;
   background-color: #fff;
-  width: 60%;
-  border: 1px solid #c6c7c7;
-  box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
-  border-radius: 8px;
 }
-
-.confirm-block {
-  display: none;
+form.product-form input:checked{
+  border: 1px solid #c6c7c7;
 }
 
 .form-confirm {
-  position: absolute;
-  top: 5vh;
-  left: 30vw;
+  position: static;
   background-color: #fff;
-  width: 40%;
+  width: 100%;
+  max-width: 45vw;
   border: 1px solid #c6c7c7;
-  box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+  box-shadow: rgba(0, 0, 0, 0.2) 0px 12px 28px;
   border-radius: 8px;
+}
+
+.modal-close-btn,
+.close-icon-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.field-error {
+  margin: 0;
+  color: #B81C1D;
+  font-size: 13px;
+}
+
+.loading,
+.empty-state,
+.error-box {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+}
+
+.error-message {
+  color: #B81C1D;
+  margin: 0 0 12px;
+}
+
+.retry-button {
+  padding: 8px 18px;
+  background-color: #B81C1D;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.toast-success {
+  position: fixed;
+  top: 72px;
+  right: 20px;
+  background-color: #166534;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1100;
+  font-weight: 500;
+}
+
+.add-btn:disabled,
+.edit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .form-header {
@@ -229,6 +321,7 @@ form,
 
 }
 
+.popup-modal .form-content,
 form .form-content {
   padding: 20px 15px;
   display: flex;
@@ -289,48 +382,15 @@ select {
 
 
 @media (max-width: 768px) {
-
-  /* Form thêm/sửa */
-  form {
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    border-radius: 0;
-    overflow-y: auto;
-  }
-
-  /* Form xác nhận xóa */
-  .form-confirm {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-  }
-
-  /* Header của form */
-  .form-header {
-    border-radius: 0;
-  }
-
   /* Padding nội dung form */
-  form .form-content {
+  .popup-modal .form-content,
+form .form-content {
     padding: 15px 12px;
   }
 
   /* DataTable padding nhỏ lại */
   .dataTable {
     padding-inline: 4vw;
-  }
-
-  /* Ẩn cột không cần thiết trên mobile */
-  table th:nth-child(2),
-  /* SKU */
-  table td:nth-child(2),
-  table th:nth-child(5),
-  /* Tồn kho */
-  table td:nth-child(5) {
-    display: none;
   }
 
   /* Button nhỏ lại */
@@ -346,38 +406,30 @@ select {
   .dataTable {
     padding-inline: 4vw;
   }
-
-  form {
-    left: 10vw;
-    width: 80%;
-  }
-
-  .form-confirm {
-    left: 20vw;
-    width: 60%;
-  }
 }
-
 
 @media (max-width: 768px) {
 
-  /* Form thêm/sửa */
-  form {
-    position: absolute;
-    top: 2vh;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 92%;
+
+  .filter-block {
+    flex-direction: column;
+    gap: 10px;
   }
 
-  .form-confirm {
-    position: absolute;
-    top: 10vh;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 88%;
+  .filter-block input {
+    width: 100%;
   }
 
+  .filter-block #filter-block {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-block #filter-block select {
+    flex: 1 1 0;
+    min-width: 0;
+  }
 
   table thead {
     display: none;
@@ -395,14 +447,21 @@ select {
     margin-bottom: 12px;
     border: 1px solid #e0e0e0;
     border-radius: 8px;
-    padding: 10px;
+    padding: 10px 14px;
+    background-color: #fff;
   }
 
   table td {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 12px;
     border-bottom: 1px solid #f0f0f0;
     padding: 8px 0;
+  }
+
+  table tr td:last-child {
+    border-bottom: none;
   }
 
   table td::before {
@@ -421,4 +480,46 @@ select {
   .dataTable {
     padding-inline: 4vw;
   }
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.page-current {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  min-width: 56px;
+  text-align: center;
+}
+
+.page-btn {
+  padding: 6px 12px;
+  background-color: #fff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.page-btn:hover:not(:disabled) {
+  background-color: #f3f4f6;
+}
+
+.page-btn.active {
+  background-color: #B81C1D;
+  color: #fff;
+  border-color: #B81C1D;
+}
+
+.page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

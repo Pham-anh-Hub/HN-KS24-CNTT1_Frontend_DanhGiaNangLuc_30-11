@@ -1,36 +1,31 @@
-import axios from "axios"
+import api from '../api/axiosClient';
 
+export async function getProducts(params = { page: 1, limit: 12 }, config = {}) {
+  const response = await api.get('/products', { params, ...config });
+  return response.data;
+}
 
-// Tạo instance dùng chung 
+export async function getCategories() {
+  const response = await api.get('/categories');
+  return response.data;
+}
 
-const apiClient = axios.create({
-    baseURL: "/api",
-    timeout: 10000,
-    headers: {
-        "Content-Type": "application/json",
-    }
-})
-
-
-export async function getProducts({ page = 1, limit = 10 } = {}) {
-    const response = await apiClient.get("/products", {
-        params: { page, limit }
-    })
-
-    return response.data.data;
+export async function getProductById(id) {
+  const response = await api.get(`/products/${id}`);
+  return response.data;
 }
 
 export async function createProduct(payload) {
-    const response = await apiClient.post("/products", payload);
-    return response.data;
+  const response = await api.post('/products', payload);
+  return response.data;
 }
 
+export async function updateProduct(id, payload) {
+  const response = await api.put(`/products/${id}`, payload);
+  return response.data;
+}
 
 export async function removeProduct(id) {
-    const response = await apiClient.delete("/products/{id}", id);
-    return response.data;
-    
+  const response = await api.delete(`/products/${id}`);
+  return response.data;
 }
-
-
-
